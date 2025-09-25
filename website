@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>IntakeLaunchpad — AI Receptionist for Property Managers</title>
+  <!-- Inter font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <!-- Tailwind CDN (no build tools needed) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Optional: small theme tweaks
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'ui-sans-serif', 'system-ui'] },
+          colors: { night: '#070716' }
+        }
+      }
+    }
+  </script>
+  <style>
+    ::selection { background: rgba(255,125,41,0.3); color: #fff; }
+  </style>
+</head>
+<body class="font-sans bg-night text-white">
+  <!-- Background glow + stars -->
+  <div aria-hidden class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+    <div class="absolute -top-40 left-1/2 -translate-x-1/2 w-[120vw] h-[120vw] rounded-full" style="background:radial-gradient(circle at center,rgba(255,125,41,.12),transparent 55%)"></div>
+    <div class="absolute top-1/3 -left-40 w-[80vw] h-[80vw] rounded-full" style="background:radial-gradient(circle at center,rgba(0,255,176,.08),transparent 55%)"></div>
+    <svg class="absolute inset-0 w-full h-full opacity-30" preserveAspectRatio="none">
+      <script>
+        // generate stars dynamically
+        (function(){
+          const svg = document.currentScript.parentElement;
+          for (let i=0;i<140;i++){
+            const c = document.createElementNS('http://www.w3.org/2000/svg','circle');
+            c.setAttribute('cx', ((i*73)%100)+'%');
+            c.setAttribute('cy', ((i*37)%100)+'%');
+            c.setAttribute('r', (i%3)/2 + 0.5);
+            c.setAttribute('fill','white');
+            svg.appendChild(c);
+          }
+        })();
+      </script>
+    </svg>
+  </div>
+
+  <!-- Floating rocket -->
+  <div id="floating-rocket" aria-hidden class="fixed right-2 sm:right-6 bottom-6 sm:bottom-10 z-30 opacity-70">
+    <div class="transition-transform duration-200">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-10 w-10 sm:h-12 sm:w-12 text-orange-400 drop-shadow-[0_0_12px_rgba(255,125,41,0.35)]">
+        <path d="M14 10l8-8"></path>
+        <path d="M9 15l-2 6 6-2 10-10a3 3 0 00-4.24-4.24L8.76 14z"></path>
+        <path d="M16 8a2 2 0 11-4 0 2 2 0 014 0z"></path>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 backdrop-blur supports-[backdrop-filter]:bg-night/60 bg-night/80 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-2 group">
+        <svg viewBox="0 0 24 24" class="h-6 w-6 text-orange-400 group-hover:rotate-6 transition" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 7 7 3-7 3-3 7-3-7-7-3 7-3 3-7z"/></svg>
+        <span class="font-semibold tracking-tight">Intake<span class="text-orange-400">Launchpad</span></span>
+      </a>
+      <nav class="hidden md:flex items-center gap-8 text-sm">
+        <a href="#problem" class="hover:text-orange-300/90">Problem</a>
+        <a href="#solution" class="hover:text-orange-300/90">Solution</a>
+        <a href="#how" class="hover:text-orange-300/90">How it works</a>
+        <a href="#pricing" class="hover:text-orange-300/90">Pricing</a>
+      </nav>
+      <div class="flex items-center gap-3">
+        <a href="#audit" class="px-3 py-2 rounded-xl border border-white/20 hover:border-orange-400/60 hover:text-orange-300 transition text-sm">Free Audit</a>
+        <a href="#book-demo" class="px-4 py-2 rounded-xl bg-orange-500 hover:bg-orange-400 transition text-sm font-semibold">Book Demo</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section id="top" class="relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 md:py-32 grid md:grid-cols-2 gap-12 items-center">
+      <div>
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-white/10 bg-white/5 mb-4 text-xs text-white/80">
+          <svg viewBox="0 0 24 24" class="h-4 w-4 text-orange-400" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2 4 4 2-4 2-2 4-2-4-4-2 4-2 2-4z"/></svg>
+          24/7 AI Receptionist for Property Managers
+        </div>
+        <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight">Never Miss a <span class="text-orange-400">Tenant Call</span> Again.</h1>
+        <p class="mt-5 text-lg text-white/80 max-w-2xl">AI receptionist for property managers — triages emergencies, books showings, and captures every call, 24/7. Faster escalation than voicemail. Happier tenants. Fewer vacancies.</p>
+        <div class="mt-8 flex flex-col sm:flex-row gap-3">
+          <a href="#book-demo" class="inline-flex items-center justify-center px-5 py-3 rounded-xl bg-orange-500 hover:bg-orange-400 font-semibold">Book a Demo</a>
+          <a href="#audit" class="inline-flex items-center justify-center px-5 py-3 rounded-xl border border-white/20 hover:border-orange-400/60">Try a Free 3‑Day Missed Call Audit</a>
+        </div>
+        <div class="mt-6 text-xs text-white/60">Not for life-safety emergencies. Tenants should call 911 when appropriate.</div>
+      </div>
+      <div class="relative">
+        <!-- Hero SVG rocket -->
+        <div class="relative rounded-3xl border border-white/10 bg-white/5 p-6 overflow-hidden">
+          <div class="aspect-[4/3] w-full grid place-items-center">
+            <svg viewBox="0 0 400 300" class="w-full h-full">
+              <defs>
+                <linearGradient id="grad" x1="0" x2="0" y1="0" y2="1">
+                  <stop offset="0%" stop-color="#ff7d29" />
+                  <stop offset="100%" stop-color="#ffb36e" />
+                </linearGradient>
+              </defs>
+              <g>
+                <path d="M200 40c40 30 60 80 60 120a20 20 0 0 1-40 0c0-20-10-40-20-40s-20 20-20 40a20 20 0 0 1-40 0c0-40 20-90 60-120z" fill="url(#grad)" />
+                <circle cx="200" cy="110" r="10" fill="#070716" />
+                <rect x="185" y="145" width="30" height="18" rx="4" fill="#11152b" />
+                <path d="M200 180c-10 30-40 40-40 70 15-5 30-12 40-22 10 10 25 17 40 22-2-35-26-45-40-70z" fill="#ff7d29" opacity="0.9" />
+              </g>
+              <g opacity="0.4">
+                <circle cx="340" cy="80" r="4" fill="white"/>
+                <circle cx="60" cy="200" r="3" fill="white"/>
+                <circle cx="300" cy="220" r="2" fill="white"/>
+              </g>
+            </svg>
+          </div>
+          <div class="absolute bottom-3 left-0 right-0 text-center text-xs text-white/70">Reliable launch for every call</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Problem -->
+  <section id="problem" class="relative border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 grid md:grid-cols-2 gap-12 items-center">
+      <div>
+        <h2 class="text-3xl md:text-4xl font-bold tracking-tight">Missed calls cost property managers thousands.</h2>
+        <p class="mt-4 text-white/80">After-hours emergencies can snowball into costly damage. Voicemail during leasing season means slower response times and extended vacancies. Tenants expect immediate answers—especially when water is running or heat is out.</p>
+        <ul class="mt-6 space-y-3 text-white/80">
+          <li class="flex items-start gap-3"><svg viewBox="0 0 24 24" class="h-5 w-5 mt-0.5 text-orange-400" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Missed leak calls → more damage, higher repairs.</li>
+          <li class="flex items-start gap-3"><svg viewBox="0 0 24 24" class="h-5 w-5 mt-0.5 text-orange-400" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>Voicemail-only leasing → slower tours, longer vacancy days.</li>
+          <li class="flex items-start gap-3"><svg viewBox="0 0 24 24" class="h-5 w-5 mt-0.5 text-orange-400" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>On‑call burnout → worse service and turnover.</li>
+        </ul>
+      </div>
+      <div>
+        <div class="rounded-2xl bg-white/5 border border-white/10 p-6">
+          <div class="grid grid-cols-3 gap-4 text-center">
+            <div class="rounded-xl bg-white/5 p-4 border border-white/10"><div class="text-2xl font-bold text-orange-400">&lt;5 min</div><div class="text-xs text-white/70">Emergency escalation</div></div>
+            <div class="rounded-xl bg-white/5 p-4 border border-white/10"><div class="text-2xl font-bold text-orange-400">24/7</div><div class="text-xs text-white/70">Always answering</div></div>
+            <div class="rounded-xl bg-white/5 p-4 border border-white/10"><div class="text-2xl font-bold text-orange-400">100%</div><div class="text-xs text-white/70">Captured calls</div></div>
+          </div>
+          <p class="mt-4 text-xs text-white/60">Metrics are targets under proper setup & routing; configure escalation matrix and on‑call windows for best results.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Solution -->
+  <section id="solution" class="relative border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+      <div class="text-center max-w-3xl mx-auto">
+        <h2 class="text-3xl md:text-4xl font-bold">Meet Your 24/7 AI Receptionist.</h2>
+        <p class="mt-3 text-white/80">Purpose‑built for residential property management. Configured to your portfolio, vendors, and escalation rules.</p>
+      </div>
+      <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="rounded-2xl border border-white/10 bg-white/5 p-6"><div class="h-10 w-10 grid place-items-center rounded-xl bg-black/30 border border-white/10 text-orange-400">⚠️</div><h3 class="mt-4 font-semibold text-lg">Emergency triage & escalation</h3><p class="mt-1 text-white/80 text-sm">Detects urgent issues and live‑transfers to on‑call in under 5 minutes.</p></div>
+        <div class="rounded-2xl border border-white/10 bg-white/5 p-6"><div class="h-10 w-10 grid place-items-center rounded-xl bg-black/30 border border-white/10 text-orange-400">🔧</div><h3 class="mt-4 font-semibold text-lg">Maintenance tickets auto‑created</h3><p class="mt-1 text-white/80 text-sm">Collects details, photos/links, and opens tickets in your system.</p></div>
+        <div class="rounded-2xl border border-white/10 bg-white/5 p-6"><div class="h-10 w-10 grid place-items-center rounded-xl bg-black/30 border border-white/10 text-orange-400">📅</div><h3 class="mt-4 font-semibold text-lg">Leasing FAQs & showings</h3><p class="mt-1 text-white/80 text-sm">Answers common questions and books tours without human back‑and‑forth.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section id="how" class="relative border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 grid lg:grid-cols-2 gap-12 items-start">
+      <div>
+        <h2 class="text-3xl md:text-4xl font-bold">How it works</h2>
+        <ol class="mt-6 space-y-6">
+          <li class="relative pl-10"><div class="absolute left-0 top-0 h-8 w-8 rounded-full bg-orange-500 text-night font-bold grid place-items-center">1</div><div class="font-medium">Call comes in → AI answers</div><div class="text-white/80 text-sm mt-1">We route your after‑hours (and optionally overflow) calls to the AI receptionist with your caller ID & branding.</div></li>
+          <li class="relative pl-10"><div class="absolute left-0 top-0 h-8 w-8 rounded-full bg-orange-500 text-night font-bold grid place-items-center">2</div><div class="font-medium">AI classifies the issue</div><div class="text-white/80 text-sm mt-1">Emergency vs routine vs leasing, using your scripts and property data. Captures details with natural conversation.</div></li>
+          <li class="relative pl-10"><div class="absolute left-0 top-0 h-8 w-8 rounded-full bg-orange-500 text-night font-bold grid place-items-center">3</div><div class="font-medium">Books, tickets, or transfers</div><div class="text-white/80 text-sm mt-1">Creates maintenance tickets, books showings, or escalates emergencies to the on‑call within minutes.</div></li>
+        </ol>
+      </div>
+      <div>
+        <div class="rounded-2xl overflow-hidden border border-white/10 bg-white/5">
+          <div class="aspect-video w-full bg-black/80 grid place-items-center text-center p-6">
+            <svg viewBox="0 0 24 24" class="mx-auto h-10 w-10 text-white/60" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            <p class="mt-2 text-white/70 text-sm">Demo video placeholder</p>
+            <p class="text-xs text-white/50">Embed your Loom/YouTube here</p>
+          </div>
+        </div>
+        <div class="mt-4 text-xs text-white/60">Prefer a live walk‑through? <a href="#book-demo" class="text-orange-300 underline underline-offset-4">Book a demo</a>.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Benefits -->
+  <section class="relative border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+      <div class="text-center max-w-3xl mx-auto"><h2 class="text-3xl md:text-4xl font-bold">Real outcomes for your team and tenants</h2></div>
+      <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="rounded-2xl border border-white/10 bg-white/5 p-5 text-center"><svg viewBox="0 0 24 24" class="h-6 w-6 mx-auto text-orange-400" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 10l8-8"></path><path d="M9 15l-2 6 6-2 10-10a3 3 0 00-4.24-4.24L8.76 14z"></path><path d="M16 8a2 2 0 11-4 0 2 2 0 014 0z"></path></svg><p class="mt-3 font-medium">Cut on‑call stress by 50%</p></div>
+        <div class="rounded-2xl border border-white/10 bg-white/5 p-5 text-center"><svg viewBox="0 0 24 24" class="h-6 w-6 mx-auto text-orange-400" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 10l8-8"></path><path d="M9 15l-2 6 6-2 10-10a3 3 0 00-4.24-4.24L8.76 14z"></path><path d="M16 8a2 2 0 11-4 0 2 2 0 014 0z"></path></svg><p class="mt-3 font-medium">Increase leasing conversion</p></div>
+        <div class="rounded-2xl border border-white/10 bg-white/5 p-5 text-center"><svg viewBox="0 0 24 24" class="h-6 w-6 mx-auto text-orange-400" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 10l8-8"></path><path d="M9 15l-2 6 6-2 10-10a3 3 0 00-4.24-4.24L8.76 14z"></path><path d="M16 8a2 2 0 11-4 0 2 2 0 014 0z"></path></svg><p class="mt-3 font-medium">Boost tenant satisfaction</p></div>
+        <div class="rounded-2xl border border-white/10 bg-white/5 p-5 text-center"><svg viewBox="0 0 24 24" class="h-6 w-6 mx-auto text-orange-400" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 10l8-8"></path><path d="M9 15l-2 6 6-2 10-10a3 3 0 00-4.24-4.24L8.76 14z"></path><path d="M16 8a2 2 0 11-4 0 2 2 0 014 0z"></path></svg><p class="mt-3 font-medium">Reduce costly property damage</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pilot Offer -->
+  <section class="relative border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 grid lg:grid-cols-2 gap-8 items-center">
+      <div class="rounded-2xl border border-white/10 bg-gradient-to-br from-white/10 to-white/5 p-8">
+        <h3 class="text-2xl md:text-3xl font-bold">60‑Day Pilot (Founding Firms)</h3>
+        <p class="mt-3 text-white/80">Start with after‑hours first. We configure scripts, properties, vendors, and escalation trees.</p>
+        <ul class="mt-6 space-y-3 text-white/85">
+          <li class="flex gap-3"><span class="text-orange-400">✔</span>$500 setup</li>
+          <li class="flex gap-3"><span class="text-orange-400">✔</span>$900/month (60‑day pilot)</li>
+          <li class="flex gap-3"><span class="text-orange-400">✔</span>Limited founding slots + satisfaction guarantee</li>
+        </ul>
+        <div class="mt-6 flex gap-3 flex-wrap">
+          <a href="#book-demo" class="px-5 py-3 rounded-xl bg-orange-500 hover:bg-orange-400 font-semibold">Reserve a Founding Slot</a>
+          <a href="#pricing" class="px-5 py-3 rounded-xl border border-white/20 hover:border-orange-400/60">See full pricing</a>
+        </div>
+      </div>
+      <div class="rounded-2xl border border-white/10 bg-white/5 p-8">
+        <h4 class="text-xl font-semibold">Who this is for</h4>
+        <p class="mt-3 text-white/80">Residential PMs with 300–5,000 units, clear after‑hours/on‑call processes, and a desire to reduce burnout while improving tenant experience.</p>
+        <div class="mt-6 grid grid-cols-2 gap-4 text-sm">
+          <span class="inline-flex items-center px-3 py-1 rounded-full border border-white/10 bg-white/5 text-white/80 text-xs">After‑hours coverage</span>
+          <span class="inline-flex items-center px-3 py-1 rounded-full border border-white/10 bg-white/5 text-white/80 text-xs">Overflow days</span>
+          <span class="inline-flex items-center px-3 py-1 rounded-full border border-white/10 bg-white/5 text-white/80 text-xs">Leasing enablement</span>
+          <span class="inline-flex items-center px-3 py-1 rounded-full border border-white/10 bg-white/5 text-white/80 text-xs">Vendor routing</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials placeholder -->
+  <section class="relative border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div class="text-center">
+        <h3 class="text-2xl md:text-3xl font-bold">What early partners are saying</h3>
+        <p class="mt-2 text-white/70 text-sm">Add quotes and logos as they become available</p>
+      </div>
+      <div class="mt-8 grid md:grid-cols-3 gap-6">
+        <div class="rounded-2xl border border-white/10 bg-white/5 p-6">
+          <div class="h-16 rounded-xl bg-white/5 border border-white/10 grid place-items-center text-white/40">Logo 1</div>
+          <p class="mt-4 text-white/80 text-sm">“Placeholder for a short, credible testimonial about reduced after‑hours stress and faster response.”</p>
+          <div class="mt-3 text-xs text-white/60">Property Manager • 1,200 doors</div>
+        </div>
+        <div class="rounded-2xl border border-white/10 bg-white/5 p-6">
+          <div class="h-16 rounded-xl bg-white/5 border border-white/10 grid place-items-center text-white/40">Logo 2</div>
+          <p class="mt-4 text-white/80 text-sm">“Placeholder for a short, credible testimonial about reduced after‑hours stress and faster response.”</p>
+          <div class="mt-3 text-xs text-white/60">Property Manager • 900 doors</div>
+        </div>
+        <div class="rounded-2xl border border-white/10 bg-white/5 p-6">
+          <div class="h-16 rounded-xl bg-white/5 border border-white/10 grid place-items-center text-white/40">Logo 3</div>
+          <p class="mt-4 text-white/80 text-sm">“Placeholder for a short, credible testimonial about reduced after‑hours stress and faster response.”</p>
+          <div class="mt-3 text-xs text-white/60">Property Manager • 650 doors</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing -->
+  <section id="pricing" class="relative border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+      <div class="text-center max-w-3xl mx-auto">
+        <h2 class="text-3xl md:text-4xl font-bold">Simple, transparent pricing</h2>
+        <p class="mt-3 text-white/80">Scale from after‑hours to full overflow coverage as you grow.</p>
+      </div>
+      <div class="mt-10 grid md:grid-cols-3 gap-6">
+        <div class="rounded-2xl border border-white/10 bg-white/5 p-6 flex flex-col">
+          <div class="flex-1">
+            <div class="text-sm text-white/70">Starter Pilot</div>
+            <div class="mt-1 text-3xl font-bold">$900/mo</div>
+            <div class="text-xs text-white/60">$500 setup</div>
+            <ul class="mt-4 space-y-2 text-sm">
+              <li class="flex gap-2"><span class="text-orange-400">✔</span>After‑hours coverage</li>
+              <li class="flex gap-2"><span class="text-orange-400">✔</span>Emergency escalation</li>
+              <li class="flex gap-2"><span class="text-orange-400">✔</span>Maintenance ticketing</li>
+              <li class="flex gap-2"><span class="text-orange-400">✔</span>Leasing FAQ basics</li>
+            </ul>
+          </div>
+          <a href="#book-demo" class="mt-6 text-center px-5 py-3 rounded-xl border border-white/20 hover:border-orange-400/60 font-semibold">Start Pilot</a>
+        </div>
+        <div class="rounded-2xl border border-orange-400/50 bg-gradient-to-br from-white/10 to-white/5 p-6 flex flex-col">
+          <div class="flex-1">
+            <div class="text-sm text-white/70">Growth</div>
+            <div class="mt-1 text-3xl font-bold">$1,200–$1,800/mo</div>
+            <div class="text-xs text-white/60">Custom onboarding</div>
+            <ul class="mt-4 space-y-2 text-sm">
+              <li class="flex gap-2"><span class="text-orange-400">✔</span>After‑hours + overflow</li>
+              <li class="flex gap-2"><span class="text-orange-400">✔</span>Advanced leasing flows</li>
+              <li class="flex gap-2"><span class="text-orange-400">✔</span>Deeper system integrations</li>
+              <li class="flex gap-2"><span class="text-orange-400">✔</span>Priority support</li>
+            </ul>
+          </div>
+          <a href="#book-demo" class="mt-6 text-center px-5 py-3 rounded-xl bg-orange-500 hover:bg-orange-400 font-semibold">Talk to Sales</a>
+        </div>
+        <div class="rounded-2xl border border-white/10 bg-white/5 p-6 flex flex-col">
+          <div class="flex-1">
+            <div class="text-sm text-white/70">Enterprise</div>
+            <div class="mt-1 text-3xl font-bold">Custom</div>
+            <div class="text-xs text-white/60">Custom onboarding</div>
+            <ul class="mt-4 space-y-2 text-sm">
+              <li class="flex gap-2"><span class="text-orange-400">✔</span>High volume portfolios</li>
+              <li class="flex gap-2"><span class="text-orange-400">✔</span>Multi‑region routing</li>
+              <li class="flex gap-2"><span class="text-orange-400">✔</span>Dedicated success manager</li>
+              <li class="flex gap-2"><span class="text-orange-400">✔</span>Security reviews</li>
+            </ul>
+          </div>
+          <a href="#book-demo" class="mt-6 text-center px-5 py-3 rounded-xl border border-white/20 hover:border-orange-400/60 font-semibold">Request Proposal</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Audit Form -->
+  <section id="audit" class="relative border-t border-white/10">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-20 grid lg:grid-cols-2 gap-10 items-start">
+      <div>
+        <h3 class="text-2xl md:text-3xl font-bold">Free 3‑Day Missed Call Audit</h3>
+        <p class="mt-3 text-white/80">We analyze when and why calls are missed, quantify potential leakage, and recommend routing + scripting fixes.</p>
+        <ul class="mt-6 space-y-3 text-white/85">
+          <li class="flex gap-3"><span class="text-orange-400">✔</span>Simple setup—no number porting required</li>
+          <li class="flex gap-3"><span class="text-orange-400">✔</span>Actionable report + next steps</li>
+          <li class="flex gap-3"><span class="text-orange-400">✔</span>Optional pilot readiness checklist</li>
+        </ul>
+      </div>
+      <form id="audit-form" class="rounded-2xl border border-white/10 bg-white/5 p-6">
+        <div class="grid grid-cols-1 gap-4">
+          <div>
+            <label class="text-sm text-white/80">Full Name</label>
+            <input required placeholder="Jane Smith" class="mt-1 w-full rounded-xl bg-black/30 border border-white/10 px-3 py-2 outline-none focus:ring-2 focus:ring-orange-400/60" />
+          </div>
+          <div>
+            <label class="text-sm text-white/80">Company</label>
+            <input required placeholder="Acme Property Management" class="mt-1 w-full rounded-xl bg-black/30 border border-white/10 px-3 py-2 outline-none focus:ring-2 focus:ring-orange-400/60" />
+          </div>
+          <div>
+            <label class="text-sm text-white/80">Phone</label>
+            <input required placeholder="(555) 123‑4567" class="mt-1 w-full rounded-xl bg-black/30 border border-white/10 px-3 py-2 outline-none focus:ring-2 focus:ring-orange-400/60" />
+          </div>
+          <div>
+            <label class="text-sm text-white/80">Email</label>
+            <input type="email" required placeholder="you@company.com" class="mt-1 w-full rounded-xl bg-black/30 border border-white/10 px-3 py-2 outline-none focus:ring-2 focus:ring-orange-400/60" />
+          </div>
+          <div>
+            <label class="text-sm text-white/80">Notes (optional)</label>
+            <textarea placeholder="Share call volume, hours, or pain points…" class="mt-1 w-full rounded-xl bg-black/30 border border-white/10 px-3 py-2 outline-none focus:ring-2 focus:ring-orange-400/60 min-h-[96px]"></textarea>
+          </div>
+          <button type="submit" class="mt-2 w-full px-5 py-3 rounded-xl bg-orange-500 hover:bg-orange-400 font-semibold">Request Audit</button>
+          <p class="text-xs text-white/60 text-center">We’ll reach out within 1 business day.</p>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="relative border-t border-white/10">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
+      <h2 class="text-3xl md:text-4xl font-bold">Stop missing calls. Start capturing tenants.</h2>
+      <div class="mt-6 flex flex-col sm:flex-row gap-3 justify-center">
+        <a id="book-demo" href="https://cal.com/your-handle/intake-launchpad-demo" target="_blank" rel="noreferrer" class="px-6 py-3 rounded-xl bg-orange-500 hover:bg-orange-400 font-semibold">Book Your Demo Today</a>
+        <a href="#audit" class="px-6 py-3 rounded-xl border border-white/20 hover:border-orange-400/60">Get the Free Audit</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="relative border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div class="grid md:grid-cols-3 gap-6 items-start">
+        <div>
+          <div class="flex items-center gap-2">
+            <svg viewBox="0 0 24 24" class="h-6 w-6 text-orange-400" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3 7 7 3-7 3-3 7-3-7-7-3 7-3 3-7z"/></svg>
+            <span class="font-semibold tracking-tight">Intake<span class="text-orange-400">Launchpad</span></span>
+          </div>
+          <p class="mt-3 text-xs text-white/60 max-w-sm">AI receptionist for property managers. Not for life‑safety emergencies. Tenants should call 911 when appropriate.</p>
+        </div>
+        <div class="text-sm">
+          <div class="font-semibold">Contact</div>
+          <div class="mt-2 text-white/80">hello@intakelaunchpad.com</div>
+          <div class="text-white/80">(415) 555‑0139</div>
+        </div>
+        <div class="text-sm">
+          <div class="font-semibold">Social</div>
+          <a href="https://www.linkedin.com" target="_blank" rel="noreferrer" class="mt-2 inline-flex items-center gap-2 text-white/80 hover:text-white">
+            <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="9" width="4" height="13"/><circle cx="4" cy="4" r="2"/><path d="M10 9h4v2a4 4 0 018 0v11h-4V12a2 2 0 00-4 0v11h-4z"/></svg>
+            LinkedIn
+          </a>
+        </div>
+      </div>
+      <div class="mt-8 text-xs text-white/40">© <span id="year"></span> IntakeLaunchpad. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script>
+    // Scroll-based rocket animation
+    (function(){
+      const wrapper = document.querySelector('#floating-rocket > div');
+      function onScroll(){
+        const doc = document.documentElement;
+        const scrolled = doc.scrollTop || document.body.scrollTop;
+        const max = (doc.scrollHeight - doc.clientHeight) || 1;
+        const pct = scrolled / max; // 0..1
+        const translateY = 30 - pct * 40; // 30% to -10%
+        const rotate = Math.min(10, pct * 12);
+        wrapper.style.transform = `translateY(${translateY}%) rotate(${rotate}deg)`;
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    })();
+
+    // Audit form (placeholder)
+    document.getElementById('audit-form')?.addEventListener('submit', function(e){
+      e.preventDefault();
+      alert("Thanks! We'll follow up shortly to schedule your audit.");
+    });
+
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
